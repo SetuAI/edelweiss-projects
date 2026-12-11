@@ -13,6 +13,7 @@ One shared small language model (SLM) serves Finance, Compliance, HR and Sales. 
 | File | What it covers |
 |---|---|
 | [project.md](project.md) | The big picture and all 24 components: what each one does, why we need it, and which tools to use |
+| [prereads.md](prereads.md) | Curated videos, blogs, docs and papers for every component, with a suggested reading order |
 | [user_journey.md](user_journey.md) | Four example user journeys that follow a question through every stage, including blocked and unclear questions |
 | [edelweiss_slm_architecture.svg](edelweiss_slm_architecture.svg) | End-to-end architecture diagram |
 

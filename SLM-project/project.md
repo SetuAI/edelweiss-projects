@@ -1201,7 +1201,7 @@ Before go-live and regularly after, the security team tries to break the system:
 
 **Which tool can we use for secrets?**
 
-- **Option A:** HashiCorp Vault. Open source, runs on the company's own servers, the standard choice.
+- **Option A:** HashiCorp Vault. Source-available (Business Source License, not open source; OpenBao is the open-source fork), runs on the company's own servers, the standard choice.
 - **Option B:** Kubernetes secrets, if the platform runs on Kubernetes. Simpler, but fewer features.
 
 **Recommendation:** HashiCorp Vault for secrets. Treat every row in the access control table as a test case, for example: "An RM asks for HR salary data, and the system must refuse." These tests run before every release.
