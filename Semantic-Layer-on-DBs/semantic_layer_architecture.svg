@@ -1,0 +1,409 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1590" viewBox="0 0 1900 1590" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="m0d9488" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/></marker><marker id="m2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="m6b7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker><marker id="m16a34a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker><marker id="mdc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="mea580c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker><marker id="m7c3aed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1900" height="1590" fill="white"/>
+<rect x="8" y="8" width="1884" height="1574" rx="12" fill="none" stroke="#9ca3af" stroke-width="1"/>
+<text x="950.0" y="44" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#1f2937">Semantic Layer + Graph RAG over 364M Financial Records on Azure: end-to-end architecture</text>
+<text x="950.0" y="66" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#4b5563">Mutual fund data · 3 financial years (~100 GB) · many department users at once · numbers 1–9 match the "How to read it" notes at the bottom</text>
+<rect x="20" y="90" width="420" height="930" rx="10" fill="#eaf1ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="34" y="112" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1d4ed8">STAGE 1 · Data foundation (one-time, then nightly)</text>
+<text x="34" y="127" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#4b5563">gets the 364M rows ready so every question is cheap and fast</text>
+<rect x="40" y="140" width="380" height="62" rx="6" fill="#a5d8ff" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="230.0" y="156" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Source data: 364M records · 3 financial years</text>
+<text x="230.0" y="169" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">transactions · schemes · investors · NAV · distributors</text>
+<text x="230.0" y="181" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">where it sits today: to confirm with the client (open question 2)</text>
+<polyline points="230,202 230,222" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#m2563eb)"/>
+<rect x="40" y="222" width="380" height="78" rx="6" fill="#a5d8ff" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="230.0" y="238" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">load/partition_by_fy.sql</text>
+<text x="230.0" y="251" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">loads raw rows into Synapse Dedicated SQL Pool</text>
+<text x="230.0" y="263" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">partitions by financial year → month (Apr–Mar)</text>
+<text x="230.0" y="275" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">columnstore index · hash-distributed on scheme_id</text>
+<circle cx="42" cy="224" r="9" fill="#2563eb" stroke="white" stroke-width="1.5"/>
+<text x="42" y="227.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">1</text>
+<polyline points="230,300 230,320" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#m2563eb)"/>
+<rect x="40" y="320" width="380" height="78" rx="6" fill="#a5d8ff" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="230.0" y="336" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">jobs/build_summaries.py  (Container Apps Job, nightly)</text>
+<text x="230.0" y="349" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">monthly flows · daily AUM · SIP counts per scheme / category</text>
+<text x="230.0" y="361" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">writes summary tables into Azure SQL Database</text>
+<text x="230.0" y="373" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">thousands of rows instead of 364M</text>
+<circle cx="42" cy="322" r="9" fill="#2563eb" stroke="white" stroke-width="1.5"/>
+<text x="42" y="325.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">2</text>
+<rect x="40" y="418" width="380" height="96" rx="6" fill="#b8f0dc" stroke="#0d9488" stroke-width="1.2"/>
+<text x="230.0" y="434" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">semantic_layer/  (YAML in Git, copy in Blob)</text>
+<text x="230.0" y="447" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">entities.yaml · metrics.yaml · dimensions.yaml</text>
+<text x="230.0" y="459" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">joins.yaml · synonyms.yaml · rules.yaml</text>
+<text x="230.0" y="471" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">every formula signed off by the finance team</text>
+<text x="230.0" y="483" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">single source of truth for Path 1 (step 6)</text>
+<rect x="40" y="534" width="380" height="78" rx="6" fill="#a5d8ff" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="230.0" y="550" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">graph/build_join_graph.py</text>
+<text x="230.0" y="563" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">tables = nodes · foreign keys = edges</text>
+<text x="230.0" y="575" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">reused from the mutual fund Graph RAG project</text>
+<text x="230.0" y="587" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">saved as graph.json in Blob · used by Path 2 (step 7)</text>
+<rect x="40" y="632" width="380" height="78" rx="6" fill="#a5d8ff" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="230.0" y="648" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">index/build_search_index.py</text>
+<text x="230.0" y="661" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">embeds each metric name + description + synonyms</text>
+<text x="230.0" y="673" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">(text-embedding-3-small) → Azure AI Search</text>
+<text x="230.0" y="685" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">index: semantic-metrics · a few hundred entries, not the data</text>
+<rect x="40" y="730" width="380" height="110" rx="6" fill="#fff3bf" stroke="#d97706" stroke-width="1.2"/>
+<text x="230.0" y="746" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Secrets: Key Vault only (.env never committed)</text>
+<text x="230.0" y="759" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">AZURE_TENANT_ID · AZURE_CLIENT_ID (Entra app registration)</text>
+<text x="230.0" y="771" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">SYNAPSE_CONN · SQLDB_CONN · REDIS_URL</text>
+<text x="230.0" y="783" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">AI_SEARCH_ENDPOINT · AZURE_OPENAI_ENDPOINT</text>
+<text x="230.0" y="795" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">MODEL_MINI · MODEL_MAIN · MODEL_EMBED (deployment names)</text>
+<text x="230.0" y="807" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">app reads them through its Managed Identity</text>
+<rect x="40" y="860" width="380" height="150" rx="6" fill="#ffd6d6" stroke="#dc2626" stroke-width="1.2"/>
+<text x="50" y="876" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">Example entries in metrics.yaml (v1: 20–30 metrics)</text>
+<text x="50" y="889" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">gross_inflow  = SUM(amt) where txn_type in (PUR, SIP, SWI)</text>
+<text x="50" y="901" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">gross_outflow = SUM(amt) where txn_type in (RED, SWO)</text>
+<text x="50" y="913" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">net_inflow    = gross_inflow − gross_outflow</text>
+<text x="50" y="925" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">aum           = SUM(units × nav) on last business day</text>
+<text x="50" y="937" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">sip_count     = COUNT(DISTINCT sip_id) active in period</text>
+<text x="50" y="949" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">rule: always exclude reversed txns (flg_rev = 'N')</text>
+<text x="50" y="961" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">FY24 = 1 Apr 2023 → 31 Mar 2024</text>
+<rect x="455" y="90" width="330" height="930" rx="10" fill="#e9f8ee" stroke="#16a34a" stroke-width="1.4"/>
+<text x="469" y="112" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#15803d">AZURE SERVICES</text>
+<text x="469" y="127" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#4b5563">one resource group per environment (dev / prod)</text>
+<rect x="470" y="140" width="300" height="56" rx="6" fill="#fff3bf" stroke="#d97706" stroke-width="1.2"/>
+<text x="620.0" y="156" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Microsoft Entra ID</text>
+<text x="620.0" y="169" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">user sign-in (SSO) · app roles per department</text>
+<text x="620.0" y="181" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">Managed Identity for app → data services</text>
+<rect x="470" y="210" width="300" height="50" rx="6" fill="#eef0f3" stroke="#6b7280" stroke-width="1.2"/>
+<text x="620.0" y="226" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Azure App Service</text>
+<text x="620.0" y="239" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">hosts the chat UI + FastAPI backend · 2+ instances</text>
+<rect x="470" y="274" width="300" height="50" rx="6" fill="#eef0f3" stroke="#6b7280" stroke-width="1.2"/>
+<text x="620.0" y="290" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Azure Container Apps (Jobs)</text>
+<text x="620.0" y="303" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">nightly summary rebuild · AI Search refresh</text>
+<rect x="470" y="338" width="300" height="72" rx="6" fill="#e0d4ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="620.0" y="354" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Microsoft Foundry (Azure OpenAI models)</text>
+<text x="620.0" y="367" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">mini model: router check 3, form filling</text>
+<text x="620.0" y="379" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">main model: SQL writing (Path 2), answer text</text>
+<text x="620.0" y="391" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">text-embedding-3-small: AI Search vectors</text>
+<rect x="470" y="424" width="300" height="50" rx="6" fill="#b8f0dc" stroke="#0d9488" stroke-width="1.2"/>
+<text x="620.0" y="440" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Azure AI Search</text>
+<text x="620.0" y="453" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">index semantic-metrics · keyword + vector (hybrid)</text>
+<rect x="470" y="488" width="300" height="56" rx="6" fill="#b8f0dc" stroke="#0d9488" stroke-width="1.2"/>
+<text x="620.0" y="504" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Azure Managed Redis</text>
+<text x="620.0" y="517" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">answer cache · key = role + normalised question</text>
+<text x="620.0" y="529" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">kept until the next nightly refresh</text>
+<rect x="470" y="558" width="300" height="60" rx="6" fill="#b8f0dc" stroke="#0d9488" stroke-width="1.2"/>
+<text x="620.0" y="574" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Azure SQL Database</text>
+<text x="620.0" y="587" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">summary tables (Path 1) · query logs · feedback</text>
+<text x="620.0" y="599" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">handles many users at the same time</text>
+<rect x="470" y="632" width="300" height="72" rx="6" fill="#b8f0dc" stroke="#0d9488" stroke-width="1.2"/>
+<text x="620.0" y="648" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Azure Synapse Dedicated SQL Pool</text>
+<text x="620.0" y="661" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">364M raw rows · partitioned by FY / month</text>
+<text x="620.0" y="673" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">Path 2 only: few query slots at once</text>
+<text x="620.0" y="685" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">pause nights / weekends to save cost</text>
+<rect x="470" y="718" width="300" height="50" rx="6" fill="#b8f0dc" stroke="#0d9488" stroke-width="1.2"/>
+<text x="620.0" y="734" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Azure Blob Storage</text>
+<text x="620.0" y="747" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">YAML copies · graph.json · golden set · log exports</text>
+<rect x="470" y="782" width="300" height="50" rx="6" fill="#fff3bf" stroke="#d97706" stroke-width="1.2"/>
+<text x="620.0" y="798" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Azure Key Vault</text>
+<text x="620.0" y="811" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">all secrets · read through Managed Identity</text>
+<rect x="470" y="846" width="300" height="56" rx="6" fill="#f8d7ef" stroke="#c026d3" stroke-width="1.2"/>
+<text x="620.0" y="862" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Application Insights</text>
+<text x="620.0" y="875" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">one trace per question: path, SQL, rows, tokens, ms</text>
+<text x="620.0" y="887" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">alerts on errors and slow queries</text>
+<rect x="470" y="916" width="300" height="50" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="620.0" y="932" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Kiro (developer IDE)</text>
+<text x="620.0" y="945" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">where the team writes code, YAML and tests · not deployed</text>
+<text x="620" y="995" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#6b7280" font-style="italic">Content Safety is not in the stack: guardrails run in Python</text>
+<polyline points="420,261 424,261 424,668 470,668" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#m2563eb)"/>
+<polyline points="420,359 431,359 431,588 470,588" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#m2563eb)"/>
+<polyline points="420,671 438,671 438,449 470,449" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#m2563eb)"/>
+<polyline points="420,466 445,466 445,743 470,743" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#m2563eb)"/>
+<polyline points="420,573 445,573" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="800" y="90" width="1080" height="930" rx="10" fill="#f3eefe" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="814" y="112" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#6d28d9">STAGE 2 · Every question</text>
+<text x="814" y="127" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#4b5563">a department user asks in plain English; the router picks the cheapest safe path</text>
+<rect x="830" y="140" width="340" height="56" rx="6" fill="#a5d8ff" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="1000.0" y="156" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Chat UI → FastAPI  POST /ask</text>
+<text x="1000.0" y="169" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">runs on Azure App Service · one request = one question</text>
+<text x="1000.0" y="181" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">Entra token checked on every call</text>
+<circle cx="832" cy="142" r="9" fill="#7c3aed" stroke="white" stroke-width="1.5"/>
+<text x="832" y="145.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">3</text>
+<ellipse cx="1360" cy="168" rx="110" ry="27" fill="#a5d8ff" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="1360" y="164" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Department user</text>
+<text x="1360" y="177" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#1f2937">"Net inflow for equity schemes in FY24?"</text>
+<polyline points="1250,168 1172,168" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#m7c3aed)"/>
+<rect x="1185.2" y="150" width="51.6" height="14" rx="3" fill="white" stroke="#7c3aed" stroke-width="0.8"/>
+<text x="1211" y="160.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#7c3aed">question</text>
+<polyline points="770,168 830,168" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#mdc2626)"/>
+<rect x="776.8" y="142" width="46.4" height="14" rx="3" fill="white" stroke="#dc2626" stroke-width="0.8"/>
+<text x="800" y="152.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#dc2626">sign-in</text>
+<rect x="1500" y="140" width="360" height="56" rx="6" fill="#eef0f3" stroke="#6b7280" stroke-width="1.2"/>
+<text x="1680.0" y="156" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Who can ask what</text>
+<text x="1680.0" y="169" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">department role (from Entra) limits tables and rows</text>
+<text x="1680.0" y="181" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">row-level security in SQL DB and Synapse</text>
+<rect x="820" y="215" width="780" height="795" rx="8" fill="white" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="834" y="232" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#6d28d9">FastAPI backend on Azure App Service</text>
+<text x="1060" y="232" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#6b7280">every step below is one Python module · all calls traced to Application Insights</text>
+<polyline points="1000,196 1000,245" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#m7c3aed)"/>
+<rect x="850" y="245" width="720" height="46" rx="6" fill="#ffd6d6" stroke="#dc2626" stroke-width="1.2"/>
+<text x="1210.0" y="261" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Auth check  (api/deps.py)</text>
+<text x="1210.0" y="274" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">no valid Entra token → 401 · role decides which tables and rows this user may see</text>
+<polyline points="1210,291 1210,305" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#m7c3aed)"/>
+<rect x="850" y="305" width="720" height="52" rx="6" fill="#ffd6d6" stroke="#dc2626" stroke-width="1.2"/>
+<text x="1210.0" y="321" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Input guardrail  (guardrails/input.py)</text>
+<text x="1210.0" y="334" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">blocks write / delete intent, prompt-injection text and off-topic questions · max 500 characters</text>
+<circle cx="852" cy="307" r="9" fill="#dc2626" stroke="white" stroke-width="1.5"/>
+<text x="852" y="310.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">4</text>
+<polyline points="1210,357 1210,371" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#m7c3aed)"/>
+<rect x="850" y="371" width="720" height="52" rx="6" fill="#b8f0dc" stroke="#0d9488" stroke-width="1.2"/>
+<text x="1210.0" y="387" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Answer cache  (cache.py → Azure Managed Redis)</text>
+<text x="1210.0" y="400" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">HIT → saved answer back in milliseconds (no LLM, no database) · MISS → go to the router</text>
+<polyline points="1210,423 1210,437" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#m7c3aed)"/>
+<rect x="1229.0" y="423" width="62.0" height="14" rx="3" fill="white" stroke="#7c3aed" stroke-width="0.8"/>
+<text x="1260" y="433.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#7c3aed">cache miss</text>
+<rect x="840" y="437" width="740" height="150" rx="8" fill="#f5f0ff" stroke="#7c3aed" stroke-width="1.2"/>
+<circle cx="842" cy="439" r="9" fill="#7c3aed" stroke="white" stroke-width="1.5"/>
+<text x="842" y="442.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">5</text>
+<text x="858" y="455" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#6d28d9">Router  (router.py): cheapest check first, stop at the first clear answer</text>
+<rect x="860" y="465" width="225" height="78" rx="6" fill="#b2f2bb" stroke="#16a34a" stroke-width="1.2"/>
+<text x="972.5" y="481" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Check 1 · synonym match</text>
+<text x="972.5" y="494" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">plain Python over synonyms.yaml</text>
+<text x="972.5" y="506" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">'inflow', 'AUM', 'FY24' found?</text>
+<text x="972.5" y="518" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">free · under 5 ms</text>
+<polyline points="1085,504 1097,504" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#m7c3aed)"/>
+<rect x="1097" y="465" width="225" height="78" rx="6" fill="#b8f0dc" stroke="#0d9488" stroke-width="1.2"/>
+<text x="1209.5" y="481" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Check 2 · meaning match</text>
+<text x="1209.5" y="494" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">Azure AI Search vector score</text>
+<text x="1209.5" y="506" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">high → Path 1 · low → Path 2</text>
+<text x="1209.5" y="518" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">one embedding call</text>
+<polyline points="1322,504 1334,504" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#m7c3aed)"/>
+<rect x="1334" y="465" width="225" height="78" rx="6" fill="#e0d4ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1446.5" y="481" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Check 3 · small LLM</text>
+<text x="1446.5" y="494" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">Foundry mini model</text>
+<text x="1446.5" y="506" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">only when the score is in between</text>
+<text x="1446.5" y="518" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">answers: Path 1 / Path 2 / ask</text>
+<text x="1210" y="566" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#b45309" font-style="italic">Unclear question (e.g. 'last year' = calendar year or FY?) → one clarifying question back to the user, nothing runs</text>
+<text x="1210" y="580" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#6b7280">no word match → Check 2  ·  score in between → Check 3  ·  metric found → Path 1 (green)  ·  no metric → Path 2 (orange)</text>
+<rect x="845" y="600" width="365" height="280" rx="8" fill="#ebfbee" stroke="#16a34a" stroke-width="1.2"/>
+<circle cx="847" cy="602" r="9" fill="#16a34a" stroke="white" stroke-width="1.5"/>
+<text x="847" y="605.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">6</text>
+<text x="862" y="617" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#15803d">PATH 1 · Semantic layer (most questions)</text>
+<rect x="1215" y="600" width="365" height="280" rx="8" fill="#fff4e6" stroke="#ea580c" stroke-width="1.2"/>
+<circle cx="1217" cy="602" r="9" fill="#ea580c" stroke="white" stroke-width="1.5"/>
+<text x="1217" y="605.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">7</text>
+<text x="1232" y="617" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#c2410c">PATH 2 · Graph RAG + text-to-SQL (rare)</text>
+<polyline points="1160,587 1160,630" fill="none" stroke="#16a34a" stroke-width="1.6" marker-end="url(#m16a34a)"/>
+<polyline points="1540,587 1540,630" fill="none" stroke="#ea580c" stroke-width="1.6" marker-end="url(#mea580c)"/>
+<rect x="855" y="630" width="345" height="58" rx="6" fill="#e0d4ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1027.5" y="646" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">LLM fills a small form  (Foundry mini)</text>
+<text x="1027.5" y="659" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">{metric: net_inflow, filter: category = equity,</text>
+<text x="1027.5" y="671" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">period: FY24}  · the LLM writes NO SQL</text>
+<polyline points="1027,688 1027,700" fill="none" stroke="#16a34a" stroke-width="1.6" marker-end="url(#m16a34a)"/>
+<rect x="855" y="700" width="345" height="58" rx="6" fill="#b2f2bb" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1027.5" y="716" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">SQL builder  (sql_builder.py)</text>
+<text x="1027.5" y="729" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">reads metrics / joins / rules YAML → fixed template</text>
+<text x="1027.5" y="741" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">adds the FY date filter · same SQL every time</text>
+<polyline points="1027,758 1027,770" fill="none" stroke="#16a34a" stroke-width="1.6" marker-end="url(#m16a34a)"/>
+<rect x="855" y="770" width="345" height="58" rx="6" fill="#b8f0dc" stroke="#0d9488" stroke-width="1.2"/>
+<text x="1027.5" y="786" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Run on Azure SQL Database</text>
+<text x="1027.5" y="799" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">summary tables first; raw tables only if none fits</text>
+<text x="1027.5" y="811" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">timeout 30 s · returns a few rows</text>
+<rect x="1225" y="630" width="345" height="50" rx="6" fill="#b2f2bb" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1397.5" y="646" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Graph lookup  (graph.py)</text>
+<text x="1397.5" y="659" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">finds the needed tables + join path in graph.json</text>
+<polyline points="1397,680 1397,690" fill="none" stroke="#ea580c" stroke-width="1.6" marker-end="url(#mea580c)"/>
+<rect x="1225" y="690" width="345" height="50" rx="6" fill="#e0d4ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1397.5" y="706" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">LLM writes SQL  (Foundry main model)</text>
+<text x="1397.5" y="719" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">sees only those tables' columns, not the full schema</text>
+<polyline points="1397,740 1397,750" fill="none" stroke="#ea580c" stroke-width="1.6" marker-end="url(#mea580c)"/>
+<rect x="1225" y="750" width="345" height="58" rx="6" fill="#ffd6d6" stroke="#dc2626" stroke-width="1.2"/>
+<text x="1397.5" y="766" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">SQL validator  (validator.py)</text>
+<text x="1397.5" y="779" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">SELECT only · FY / date filter · TOP 1000 · allowed tables</text>
+<text x="1397.5" y="791" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">fails → back to the LLM (max 2 tries), then 'please narrow'</text>
+<polyline points="1570,779 1588,779 1588,715 1570,715" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#mdc2626)"/>
+<polyline points="1397,808 1397,818" fill="none" stroke="#ea580c" stroke-width="1.6" marker-end="url(#mea580c)"/>
+<rect x="1225" y="818" width="345" height="54" rx="6" fill="#b8f0dc" stroke="#0d9488" stroke-width="1.2"/>
+<text x="1397.5" y="834" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Run on Synapse Dedicated SQL Pool</text>
+<text x="1397.5" y="847" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">reads only the FY partitions asked · timeout 60 s</text>
+<polyline points="1027,828 1027,888" fill="none" stroke="#16a34a" stroke-width="1.6" marker-end="url(#m16a34a)"/>
+<polyline points="1397,872 1397,888" fill="none" stroke="#ea580c" stroke-width="1.6" marker-end="url(#mea580c)"/>
+<rect x="850" y="888" width="720" height="38" rx="6" fill="#e0d4ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1210.0" y="904" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Answer writer  (answer.py · Foundry main model)</text>
+<text x="1210.0" y="917" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">gets only the small result → table + plain-English explanation · does no maths</text>
+<circle cx="852" cy="890" r="9" fill="#7c3aed" stroke="white" stroke-width="1.5"/>
+<text x="852" y="893.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">8</text>
+<polyline points="1210,926 1210,932" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#m7c3aed)"/>
+<rect x="850" y="932" width="720" height="38" rx="6" fill="#ffd6d6" stroke="#dc2626" stroke-width="1.2"/>
+<text x="1210.0" y="948" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Output guardrail  (guardrails/output.py)</text>
+<text x="1210.0" y="961" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">every number in the text must match the result rows · Path 2 answers tagged 'AI-generated query, please verify'</text>
+<polyline points="1210,970 1210,976" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#m7c3aed)"/>
+<rect x="850" y="976" width="720" height="28" rx="6" fill="#a5d8ff" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="1210.0" y="992" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Reply to the user  ·  save answer in Redis  ·  send the trace to Application Insights</text>
+<polyline points="770,516 790,516 790,397 850,397" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#m0d9488)"/>
+<rect x="794.0" y="422" width="36.0" height="14" rx="3" fill="white" stroke="#0d9488" stroke-width="0.8"/>
+<text x="812" y="432.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#0d9488">cache</text>
+<polyline points="770,449 812,449 812,504 840,504" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#m0d9488)"/>
+<polyline points="770,374 808,374 808,300 820,300" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#m7c3aed)"/>
+<polyline points="770,600 800,600 800,799 855,799" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#m16a34a)"/>
+<rect x="791.4" y="692" width="41.2" height="14" rx="3" fill="white" stroke="#16a34a" stroke-width="0.8"/>
+<text x="812" y="702.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#16a34a">SQL DB</text>
+<polyline points="770,690 793,690 793,845 820,845" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#mea580c)"/>
+<text x="796" y="860" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#ea580c">Synapse</text>
+<polyline points="850,990 795,990 795,885 770,885" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#m0d9488)"/>
+<rect x="787.4" y="942" width="41.2" height="14" rx="3" fill="white" stroke="#0d9488" stroke-width="0.8"/>
+<text x="808" y="952.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#0d9488">traces</text>
+<polyline points="770,807 800,807 800,820" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6,4"/>
+<rect x="1610" y="215" width="255" height="170" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="1620" y="231" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">Worked example · Path 1</text>
+<text x="1620" y="244" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Q: 'Net inflow for equity schemes in FY24'</text>
+<text x="1620" y="256" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Check 1: 'inflow' → net_inflow (synonyms)</text>
+<text x="1620" y="268" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Form: {net_inflow, category = EQ, FY24}</text>
+<text x="1620" y="280" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">SQL: SELECT SUM(inflow) − SUM(outflow)</text>
+<text x="1620" y="292" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">     FROM summary_flows_monthly</text>
+<text x="1620" y="304" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">     WHERE asset_class = 'EQ'</text>
+<text x="1620" y="316" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">     AND month BETWEEN '2023-04' AND '2024-03'</text>
+<text x="1620" y="328" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Reads ~12 summary rows, not ~120M raw rows</text>
+<text x="1620" y="340" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Answer: table + 2-line explanation</text>
+<rect x="1610" y="400" width="255" height="120" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="1620" y="416" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">Worked example · Path 2</text>
+<text x="1620" y="429" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Q: 'Distributors whose investors redeemed</text>
+<text x="1620" y="441" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">    within 30 days of buying, FY24'</text>
+<text x="1620" y="453" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">No metric matches → Path 2</text>
+<text x="1620" y="465" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Graph: distributor → investor → txn_hdr</text>
+<text x="1620" y="477" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">LLM writes SQL (self-join on txn_hdr)</text>
+<text x="1620" y="489" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Validator: FY24 filter ok · TOP 1000 ok</text>
+<text x="1620" y="501" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Runs on Synapse, FY24 partition only</text>
+<rect x="1610" y="535" width="255" height="150" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="1620" y="551" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">Code files</text>
+<text x="1620" y="564" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">app/main.py · api/deps.py (auth)</text>
+<text x="1620" y="576" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">guardrails/input.py · guardrails/output.py</text>
+<text x="1620" y="588" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">cache.py · router.py · answer.py</text>
+<text x="1620" y="600" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">sql_builder.py · graph.py · validator.py</text>
+<text x="1620" y="612" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">db/sqldb.py · db/synapse.py</text>
+<text x="1620" y="624" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">telemetry.py (Application Insights)</text>
+<text x="1620" y="636" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">semantic_layer/*.yaml · graph/graph.json</text>
+<text x="1620" y="648" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">load/ · jobs/ · index/  (Stage 1)</text>
+<text x="1620" y="660" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">evals/  (Stage 3)</text>
+<rect x="1610" y="700" width="255" height="140" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="1620" y="716" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">Security in layers</text>
+<text x="1620" y="729" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Entra ID sign-in → role per department</text>
+<text x="1620" y="741" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Input guardrail → no write / delete intent</text>
+<text x="1620" y="753" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Validator → SELECT only, allowed tables</text>
+<text x="1620" y="765" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">DB login is read-only (db_datareader)</text>
+<text x="1620" y="777" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Row-level security by department role</text>
+<text x="1620" y="789" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Secrets only in Key Vault</text>
+<text x="1620" y="801" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">The LLM never sees raw rows</text>
+<rect x="1610" y="855" width="255" height="150" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="1620" y="871" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">Limits (protect shared capacity)</text>
+<text x="1620" y="884" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">max 500 characters per question</text>
+<text x="1620" y="896" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">20 questions per user per minute</text>
+<text x="1620" y="908" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">SQL timeout: 30 s (SQL DB), 60 s (Synapse)</text>
+<text x="1620" y="920" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">max 1,000 rows returned</text>
+<text x="1620" y="932" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Synapse used by Path 2 only</text>
+<text x="1620" y="944" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Redis answers repeats in milliseconds</text>
+<text x="1620" y="956" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">tokens: definitions + few rows only</text>
+<text x="1620" y="968" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">(numbers to agree with the client)</text>
+<rect x="20" y="1035" width="1860" height="230" rx="10" fill="#fdeef3" stroke="#e0457b" stroke-width="1.4"/>
+<text x="34" y="1057" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#be185d">STAGE 3 · Evaluation (before every release)</text>
+<text x="34" y="1072" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#4b5563">proves the system gives the right number, picks the right path and stays safe</text>
+<rect x="40" y="1080" width="230" height="70" rx="6" fill="#fff3bf" stroke="#d97706" stroke-width="1.2"/>
+<text x="155.0" y="1096" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">golden_set.yaml</text>
+<text x="155.0" y="1109" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">100–200 questions, answers signed off</text>
+<text x="155.0" y="1121" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">groups: path1 · path2 · unclear · attack</text>
+<polyline points="270,1115 290,1115" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#m6b7280)"/>
+<rect x="290" y="1080" width="230" height="70" rx="6" fill="#a5d8ff" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="405.0" y="1096" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">run_eval.py</text>
+<text x="405.0" y="1109" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">sends every question through /ask</text>
+<text x="405.0" y="1121" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">same API and keys as real users</text>
+<circle cx="292" cy="1082" r="9" fill="#6b7280" stroke="white" stroke-width="1.5"/>
+<text x="292" y="1085.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">9</text>
+<polyline points="520,1115 540,1115" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#m6b7280)"/>
+<rect x="540" y="1080" width="230" height="70" rx="6" fill="#b2f2bb" stroke="#16a34a" stroke-width="1.2"/>
+<text x="655.0" y="1096" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">scorers.py  (code checks)</text>
+<text x="655.0" y="1109" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">right path? right metric? SQL valid?</text>
+<text x="655.0" y="1121" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">number matches the answer key exactly?</text>
+<polyline points="770,1115 790,1115" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#m6b7280)"/>
+<rect x="790" y="1080" width="230" height="70" rx="6" fill="#e0d4ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="905.0" y="1096" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">judge.py  (LLM judge)</text>
+<text x="905.0" y="1109" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">explanation faithful to the result rows?</text>
+<text x="905.0" y="1121" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">clear for a non-technical reader?</text>
+<polyline points="1020,1115 1040,1115" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#m6b7280)"/>
+<rect x="1040" y="1080" width="230" height="70" rx="6" fill="#b8f0dc" stroke="#0d9488" stroke-width="1.2"/>
+<text x="1155.0" y="1096" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">results/&lt;date&gt;/</text>
+<text x="1155.0" y="1109" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">per question: pass / fail, SQL, tokens, ms</text>
+<text x="1155.0" y="1121" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">stored in Blob</text>
+<polyline points="1270,1115 1290,1115" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#m6b7280)"/>
+<rect x="1290" y="1080" width="270" height="70" rx="6" fill="#b2f2bb" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1425.0" y="1096" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Release gate (targets agreed with client)</text>
+<text x="1425.0" y="1109" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">Path 1 numbers must match 100%</text>
+<text x="1425.0" y="1121" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">routing accuracy · Path 2 accuracy · p95 time</text>
+<polyline points="1560,1115 1580,1115" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#m6b7280)"/>
+<rect x="1580" y="1080" width="280" height="70" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="1720.0" y="1096" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Learning loop</text>
+<text x="1720.0" y="1109" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">frequent Path 2 questions in the logs →</text>
+<text x="1720.0" y="1121" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">add a metric to YAML → they move to Path 1</text>
+<rect x="40" y="1165" width="480" height="85" rx="6" fill="#ffd6d6" stroke="#dc2626" stroke-width="1.2"/>
+<text x="280.0" y="1181" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">What this catches</text>
+<text x="280.0" y="1194" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">a formula change that silently alters a number</text>
+<text x="280.0" y="1206" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">a synonym that routes to the wrong metric</text>
+<text x="280.0" y="1218" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">a prompt change that makes the LLM write unsafe SQL</text>
+<rect x="540" y="1165" width="480" height="85" rx="6" fill="#ffd8a8" stroke="#ea580c" stroke-width="1.2"/>
+<text x="780.0" y="1181" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">load_test.py</text>
+<text x="780.0" y="1194" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">N users asking at the same time (N = peak users, open question 1)</text>
+<text x="780.0" y="1206" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">checks Redis hit rate, SQL DB time and Synapse queue time</text>
+<text x="780.0" y="1218" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">decides App Service instances and Synapse size</text>
+<rect x="1040" y="1165" width="820" height="85" rx="6" fill="#eef0f3" stroke="#6b7280" stroke-width="1.2"/>
+<text x="1450.0" y="1181" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2937">Open questions for the client</text>
+<text x="1450.0" y="1194" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">1. How many users ask at the same time at peak?</text>
+<text x="1450.0" y="1206" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">2. Where do the 364M records sit today: Synapse, Azure SQL DB or elsewhere?</text>
+<text x="1450.0" y="1218" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#1f2937">3. Can the Synapse pool be paused at night and on weekends?   4. Who in finance signs off the metric formulas?</text>
+<polyline points="405,1080 405,1027 835,1027 835,1010" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#m6b7280)"/>
+<rect x="537.0" y="1019" width="166.0" height="14" rx="3" fill="white" stroke="#6b7280" stroke-width="0.8"/>
+<text x="620" y="1029.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#6b7280">replays questions through /ask</text>
+<rect x="20" y="1280" width="420" height="290" rx="10" fill="white" stroke="#9ca3af"/>
+<text x="34" y="1302" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#1f2937">Legend</text>
+<polyline points="36,1325 86,1325" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#m2563eb)"/>
+<text x="96" y="1328.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Setup: load data, build summaries, YAML and index</text>
+<polyline points="36,1344 86,1344" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#m7c3aed)"/>
+<text x="96" y="1347.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Question flow inside the backend</text>
+<polyline points="36,1363 86,1363" fill="none" stroke="#16a34a" stroke-width="1.6" marker-end="url(#m16a34a)"/>
+<text x="96" y="1366.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Path 1: semantic layer → Azure SQL Database</text>
+<polyline points="36,1382 86,1382" fill="none" stroke="#ea580c" stroke-width="1.6" marker-end="url(#mea580c)"/>
+<text x="96" y="1385.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Path 2: Graph RAG → validated SQL → Synapse</text>
+<polyline points="36,1401 86,1401" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#m0d9488)"/>
+<text x="96" y="1404.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Cache, search results and traces</text>
+<polyline points="36,1420 86,1420" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#mdc2626)"/>
+<text x="96" y="1423.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Sign-in, secrets and failed SQL checks</text>
+<polyline points="36,1439 86,1439" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#m6b7280)"/>
+<text x="96" y="1442.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Evaluation calls</text>
+<rect x="36" y="1455" width="50" height="15" rx="3" fill="#e0d4ff" stroke="#7c3aed"/>
+<text x="96" y="1467" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">LLM call (Microsoft Foundry)</text>
+<rect x="36" y="1477" width="50" height="15" rx="3" fill="#b8f0dc" stroke="#0d9488"/>
+<text x="96" y="1489" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Where data is stored or searched</text>
+<rect x="36" y="1499" width="50" height="15" rx="3" fill="#ffd6d6" stroke="#dc2626"/>
+<text x="96" y="1511" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Safety check</text>
+<rect x="36" y="1521" width="50" height="15" rx="3" fill="#a5d8ff" stroke="#3b82f6"/>
+<text x="96" y="1533" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Code you run / app entry</text>
+<rect x="455" y="1280" width="1425" height="290" rx="10" fill="white" stroke="#9ca3af"/>
+<text x="470" y="1302" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#1f2937">How to read it (follow the numbers)</text>
+<circle cx="480" cy="1324" r="9" fill="#374151" stroke="white" stroke-width="1.5"/>
+<text x="480" y="1327.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">1</text>
+<text x="497" y="1328" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">Stage 1, once: the 364M records are loaded into Synapse and split by financial year and month, so a question about FY24 reads only FY24.</text>
+<circle cx="480" cy="1349" r="9" fill="#374151" stroke="white" stroke-width="1.5"/>
+<text x="480" y="1352.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">2</text>
+<text x="497" y="1353" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">Every night a Container Apps job builds small summary tables in Azure SQL Database, and the YAML definitions and the AI Search index are refreshed.</text>
+<circle cx="480" cy="1374" r="9" fill="#374151" stroke="white" stroke-width="1.5"/>
+<text x="480" y="1377.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">3</text>
+<text x="497" y="1378" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">The user signs in with Entra ID and asks in the chat UI. The FastAPI backend on App Service checks the token and the user's department role.</text>
+<circle cx="480" cy="1399" r="9" fill="#374151" stroke="white" stroke-width="1.5"/>
+<text x="480" y="1402.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">4</text>
+<text x="497" y="1403" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">The input guardrail blocks unsafe or off-topic questions. If the same question was answered since the last refresh, Redis returns the saved answer.</text>
+<circle cx="480" cy="1424" r="9" fill="#374151" stroke="white" stroke-width="1.5"/>
+<text x="480" y="1427.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">5</text>
+<text x="497" y="1428" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">The router tries the cheapest check first: synonyms (free), then AI Search vectors, then a small LLM only if still unsure. Unclear questions get one clarifying question.</text>
+<circle cx="480" cy="1449" r="9" fill="#374151" stroke="white" stroke-width="1.5"/>
+<text x="480" y="1452.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">6</text>
+<text x="497" y="1453" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">Path 1: the LLM only fills a small form. Python turns it into SQL from the approved formulas, and the query reads the summary tables in Azure SQL Database.</text>
+<circle cx="480" cy="1474" r="9" fill="#374151" stroke="white" stroke-width="1.5"/>
+<text x="480" y="1477.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">7</text>
+<text x="497" y="1478" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">Path 2: the graph picks the tables, the LLM writes SQL, the validator checks it (max 2 retries), and it runs on Synapse on the needed partitions only.</text>
+<circle cx="480" cy="1499" r="9" fill="#374151" stroke="white" stroke-width="1.5"/>
+<text x="480" y="1502.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">8</text>
+<text x="497" y="1503" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">The LLM explains the small result, the output guardrail checks every number, and the answer goes back to the user, into Redis, and into Application Insights.</text>
+<circle cx="480" cy="1524" r="9" fill="#374151" stroke="white" stroke-width="1.5"/>
+<text x="480" y="1527.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">9</text>
+<text x="497" y="1528" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#1f2937">Before every release, the golden set is replayed through the same /ask API and scored by code checks and an LLM judge against the targets agreed with the client.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5NDdiMjBkMS0wZTdjLTQyNDUtOTI3Mi1hYjI4MWM2YzNjMDEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOvLiEOXqDpYkLYBMiyQ5C0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyMmQ1NDNhZS0xYTU0LTQ0YTAtOTQxMC1hZGNiYmE4NWNiNWVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoyiImbN0zQKVPPSVYnsBJXAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggYt0bcVBx1KDxYN+pihCYDt0944UCJGUCBItTqGyhoO2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLwtmOsjwTN7XO6RFOgTFgoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCCBR1E7T0w14Z+Vmlhoie4+Xi5c0UyTkCjCNGd72LdHEWRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoAARSeZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjk0N2IyMGQxLTBlN2MtNDI0NS05MjcyLWFiMjgxYzZjM2MwMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjZkN2I4MGMwLTdmZTItNDExZC1hNTAzLWRhODFmNTI5ZDQwN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBi3RtxUHHUoPFg36mKEJgO3T3jhQIkZQIEi1OobKGg7aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggtAW27ED7Lawj1TEC2cWsBeK98Sx38u0oy2SDMI72SLWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg+rlOI+Vc7YvWNIZp8LKocuco99U900l2vEBSozmrmed0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOngjz6xREH78jf4XZykpiOl2weQ1wQQIAgPsDLbGScICxt08TkyLW4rR+D9ewGmMV65qsUfr3ohdMz5tb5PvUM=</c2pa:manifest></metadata></svg>
